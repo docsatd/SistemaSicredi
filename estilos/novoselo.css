@@ -1,0 +1,106 @@
+/* ASSINATURAS */
+
+#assinaturas {
+    margin-top: 100px;
+    
+    font-family: 'Inter';
+    font-size: 13px;
+    font-weight: 400;
+    color: black;
+}
+
+.a-modelo {
+	display: flex;
+	flex-direction: column;
+
+    position: relative;
+
+    gap: 4px;
+}
+
+.a-div {
+	width: 300px;
+	height: 1px;
+	
+	background-color: black;
+	
+	margin-bottom: 5px;
+}
+
+.svg-diretor {
+	position: absolute;
+	left: 24px;
+	top: -62px;
+}
+
+.svg-gerente {
+	position: absolute;
+	left: 64px;
+	top: -45px;
+}
+
+.a-digital {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	gap: 6px;
+	
+	position: absolute;
+	left: 0px;
+	top: -46px;
+}
+
+.digital-texto {
+	font-family: 'Inter';
+	color: black;
+	font-size: 12px;
+	font-weight: 400;
+	word-wrap: break-word;
+}
+
+.assinatura-row {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    margin-top: 100px;
+}
+
+/* SELOS */
+
+.selo {
+    position: inherit;
+    margin-top: 100px;
+	z-index: 1;
+
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    border: black solid 1px;
+    box-sizing: border-box;
+
+    align-items: center;
+}
+
+.selo-qr {
+    width: 100px;
+    height: 100px;
+    padding: 10px;
+}
+
+#qrselo {
+    width: 100%;
+    height: 100%;
+}
+
+.selo-conteudo {
+    font-family: 'Inter';
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.selo-linha {
+    width: max-content;
+    text-align: center;
+}
