@@ -1,47 +1,71 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const aprovacao = document.getElementById('aprovacao');
     const contrato = document.getElementById('contrato');
     const comprovante = document.getElementById('comprovante');
-    const declaracao = document.getElementById('declaracao');
-    const garantia = document.getElementById('garantia');
     const termo = document.getElementById('termo');
+    const declaracao = document.getElementById('declaracao');
     const ordem = document.getElementById('ordem');
-    const telaAprovacao = document.getElementById('tela-aprovacao')
-    const telaComprovante = document.getElementById('tela-comprovante')
+    const garantia = document.getElementById('garantia');
+    const confirmacao = document.getElementById('confirmacao');
 
-    if (contrato) {
-        document.getElementById('i-razao').addEventListener('input', function() {
-            var rs = this.value;
-            document.title = "Contrato de Crédito [BANCO SICREDI] - " + rs;
-        });
+    // Guarda o título original da página
+    const tituloOriginal = document.title;
+
+    function configurarTitulo(campoId, gerarTitulo) {
+        const campo = document.getElementById(campoId);
+        if (!campo) return;
+
+        function atualizarTitulo() {
+            if (confirmacao && confirmacao.checked) {
+                document.title = gerarTitulo(campo.value);
+            } else {
+                document.title = tituloOriginal;
+            }
+        }
+
+        campo.addEventListener('input', atualizarTitulo);
+
+        if (confirmacao) {
+            confirmacao.addEventListener('change', atualizarTitulo);
+        }
+
+        atualizarTitulo();
+    }
+
+    if (aprovacao) {
+        configurarTitulo(
+            'i-cnpj',
+            cnpj => `Banco SICREDI - Aprovação [${cnpj}]`
+        );
+    } else if (contrato) {
+        configurarTitulo(
+            'i-razao',
+            razao => `Contrato de Crédito [BANCO SICREDI] - ${razao}`
+        );
     } else if (comprovante) {
-        document.getElementById('i-cpfcnpj').addEventListener('input', function() {
-            var cnpj = this.value;
-            document.title = "Comprovante - " + cnpj;
-        });
+        configurarTitulo(
+            'i-cpfcnpj',
+            cpfcnpj => `Comprovante - ${cpfcnpj}`
+        );
+    } else if (termo) {
+        configurarTitulo(
+            'i-razao',
+            razao => `Termo de Responsabilidade [BANCO SICREDI] - ${razao}`
+        );
     } else if (declaracao) {
-        document.getElementById('i-razao').addEventListener('input', function() {
-            var rs = this.value;
-            document.title = "Declaração de Quitação de Pendência [BANCO SICREDI e BACEN] - " + rs;
-        });
-    } else if (garantia) {
-        document.getElementById('i-cliente').addEventListener('input', function() {
-            var cliente = this.value;
-            document.title = "Garantia de Liberação [BANCO SICREDI] - " + cliente;
-        });
-    } else if  (termo) {
-        document.getElementById('i-razao').addEventListener('input', function() {
-            var rs = this.value;
-            document.title = "Termo de Responsabilidade [BANCO SICREDI] - " + rs;
-        });
+        configurarTitulo(
+            'i-razao',
+            razao => `Declaração de Quitação de Pendência [BANCO SICREDI e BACEN] - ${razao}`
+        );
     } else if (ordem) {
-        document.getElementById('i-razao').addEventListener('input', function() {
-            var rs = this.value;
-            document.title = "Ordem de Pagamento [BANCO SICREDI] - " + rs;
-        });
-    } else if (aprovacao) {
-        document.getElementById('i-cnpj').addEventListener('input', function() {
-            var cnpj = this.value;
-            document.title = "Banco SICREDI - Aprovação [" + cnpj + "]";
-        });
+        configurarTitulo(
+            'i-razao',
+            razao => `Ordem de Pagamento [BANCO SICREDI] - ${razao}`
+        );
+    } else if (garantia) {
+        configurarTitulo(
+            'i-cliente',
+            cliente => `Garantia de Liberação [BANCO SICREDI] - ${cliente}`
+        );
     }
 });
